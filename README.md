@@ -6,7 +6,7 @@ A small battery sensor that you can print and build yourself. It tells you how l
 |---|---|
 | ![The closed noise monitor, with one small sound hole in the lid](docs/images/closed.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 75 × 24 mm.
+The case is 83 × 75 × 24 mm, plus 1.4 mm where the latch holds on.
 
 > [!IMPORTANT]
 > This is a proof of concept that a company can take and make fit for industry. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Its levels are a guide. They are not a calibrated measurement, and not evidence for a complaint, a court or safety at work. Have someone qualified check the design and the wiring before you use it. See [To make this a product](#to-make-this-a-product).
@@ -144,6 +144,7 @@ First [cut pin D0](#cut-pin-d0-before-you-join-the-two-boards), load the firmwar
 ## Where to put it
 
 - On a wall in the room that you care about, away from fans, the AC's air stream, speakers and doors. Moving air sounds like noise to a microphone.
+- Not on a ceiling, and not where somebody may pull at it: the battery pack has only one latch. In a computer simulation at 40 °C, the case's latch slot, the pack's cover and its tabs held a pull of 20 N (about 2 kg) with a factor of 2.4 or more. That is an estimate, and a poor print can break earlier.
 - Not on a machine or a shelf that shakes.
 - Fix it with two screws behind the battery pack, with heads under 5 mm high, or with strong mounting tape. Keep the small hole free of paint, stickers and dust.
 - A hard wall reflects sound, so it can read a few dB more there than in the middle of the room.
