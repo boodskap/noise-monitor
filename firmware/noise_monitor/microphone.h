@@ -106,10 +106,11 @@ class Microphone {
     rest();
   }
 
-  // No clock: the microphone goes to sleep.
+  // No clock: the microphone goes to sleep. The word select pin rests high, because the radio board
+  // has a 10 kOhm resistor from D0 to 3V3. Held low, it would cost 0.33 mA if D0's pin was not cut.
   void rest() {
     digitalWrite(clock_, LOW);
-    digitalWrite(select_, LOW);
+    digitalWrite(select_, HIGH);
     pinMode(clock_, OUTPUT);
     pinMode(select_, OUTPUT);
     pinMode(data_, INPUT_PULLDOWN);

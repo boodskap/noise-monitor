@@ -102,7 +102,15 @@ There is also a [PDF to print](docs/wiring_diagram.pdf).
 | Microphone board BCLK (or SCK) | D6 |
 | Microphone board DOUT (or SD) | D7 |
 
-The microphone runs on 3.3 V. Do not connect it to 5V or to the battery. The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. Keep the microphone's wires under about 10 cm.
+The microphone runs on 3.3 V. Do not connect it to 5V or to the battery. The radio board uses D1 to D5 and D8 to D10, so leave those free. Pin D0 needs [a cut first](#cut-pin-d0-before-you-join-the-two-boards). The BAT pads are under the XIAO: solder that lead before the radio board covers them. Keep the microphone's wires under about 10 cm.
+
+### Cut pin D0 before you join the two boards
+
+The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. The microphone's wire must not share them.
+
+1. Hold the XIAO with its USB socket at the top. D0 is the first pin on the left. Cut that one pin flush with its black strip, so that it cannot enter the radio board. If the strip is not soldered yet, pull that pin out of it instead. Wear glasses, because the end flies off.
+2. Join the two boards. With no battery and no USB, measure between D0 on the XIAO and 3V3. The meter must **not** show about 10 kΩ. If it does, the pin still touches the radio board.
+3. Only then solder the microphone's wire to D0 on the XIAO itself.
 
 ## Loading the firmware
 
@@ -120,7 +128,7 @@ A green light on the XIAO blinks once when it starts. Five red blinks mean that 
 
 ## Putting it together
 
-First load the firmware and try everything on the table.
+First [cut pin D0](#cut-pin-d0-before-you-join-the-two-boards), load the firmware and try everything on the table.
 
 ![Inside of the case: the microphone board at its height under the lid, and the radio beside it](docs/images/inside.png)
 
@@ -188,7 +196,7 @@ You need a LoRaWAN gateway in range and a network server, such as The Things Sta
 
 ## Battery
 
-**Expected life: six to seven months on one charge.** This is a calculation and not a measurement. It takes 7 to 8 mAh a day from about 1500 usable mAh. Half of that is for listening, where we assume 4 mA for 1.2 seconds twice a minute. A weak radio link and a hot room shorten the life. With `LISTEN_EVERY_MS` at 60000 in [`config.h`](firmware/noise_monitor/config.h) it would be eight to nine months, but it then misses more.
+**Expected life: six to seven months on one charge.** This is a calculation and not a measurement. It takes 7 to 8 mAh a day from about 1500 usable mAh. Half of that is for listening, where we assume 4 mA for 1.2 seconds twice a minute. A weak radio link and a hot room shorten the life. **It needs the [cut at pin D0](#cut-pin-d0-before-you-join-the-two-boards).** Without it, a wire held low there would take another 8 mAh a day and halve the life. This program rests that pin high to avoid the loss even then, but nobody has measured that. With `LISTEN_EVERY_MS` at 60000 in [`config.h`](firmware/noise_monitor/config.h) it would be eight to nine months, but it then misses more.
 
 There is no solar panel, because rooms are too dark for one. To charge:
 
