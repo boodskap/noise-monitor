@@ -264,6 +264,12 @@ A second pack avoids the gap. The receiver says when the battery is low. It cann
 - **Privacy on the radio.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted: somebody nearby could receive the levels. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the noise monitor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 160 x 135 x 75 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 What is **untested**: everything on real hardware. That is reading the microphone, the level it shows, the fit of the printed parts, the latch and the contacts, the radio's range, and the battery life. The nRF52840 cannot make this microphone's signals with its own I2S unit, so the program uses the SPI unit in its place. That follows the data sheets, but is the first thing to try on a real board.
@@ -300,6 +306,7 @@ What to **improve**:
 | [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
