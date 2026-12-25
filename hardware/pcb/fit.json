@@ -1,0 +1,7 @@
+{
+ "case": "../noise_monitor.step",
+ "z": 4.5,
+ "ignore": [
+  "Controller and LoRa radio"
+ ]
+}

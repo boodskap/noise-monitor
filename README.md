@@ -61,8 +61,11 @@ About **₹2,800** before delivery. Prices were listed by Indian shops in Decemb
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| Wall screws with plugs: 2 of 4 mm with pan head, 2 of 3.5 mm countersunk | 20 (est.) |
 | About 65 g of PETG or ASA filament | 75 (est.) |
 | Wire, heat-shrink tube, mounting tape, 1 mm double-sided foam tape, epoxy | 150 (est.) |
+
+The [circuit board](#circuit-board) and its small parts are not in this price. It also needs three M2 × 5 mm screws.
 
 **Which microphone.** Two boards fit the same wires and the same program. Both fall asleep by themselves when their clock stops, and the makers of both set the sensitivity to within 1 dB.
 
@@ -112,6 +115,39 @@ The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 
 2. Join the two boards. With no battery and no USB, measure between D0 on the XIAO and 3V3. The meter must **not** show about 10 kΩ. If it does, the pin still touches the radio board.
 3. Only then solder the microphone's wire to D0 on the XIAO itself.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above, and the hand wiring stays the other way to build it. The radio boards are the same bought ones, and the program does not change. The microphone board stays in the lid, behind the sound hole, and gets a plug.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+The pictures of the radio boards are simplified. Not confirmed from a maker's drawing: the height of the LoRa board's sockets (8.5 mm assumed), the thickness of both radio boards (1.2 mm assumed) and the length of their pins. Measure a kit before you order.
+
+**Files** in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, [the files for the board maker](hardware/pcb/fabrication/noise_monitor_gerbers.zip), [parts list](hardware/pcb/fabrication/noise_monitor_parts_list.csv), [placement](hardware/pcb/fabrication/noise_monitor_placement.csv), [schematic](hardware/pcb/fabrication/noise_monitor_schematic.pdf) and [assembly drawing](hardware/pcb/fabrication/noise_monitor_assembly_drawing.pdf).
+
+**To order:** 2 layers, 1.6 mm thick, lead-free finish. The shop part numbers in the parts list are empty on purpose, because we could not check them.
+
+| Plug | For |
+|---|---|
+| J1 BATTERY, JST PH, 2 pins | The lead from the spring contacts. **Check plus and minus with a meter first.** A transistor (Q1) keeps a reversed battery away from the XIAO |
+| J2 MICROPHONE, JST XH, 5 pins | 3V to 3V (VDD), G to GND, WS to LRCL (WS), CK to BCLK (SCK), SD to DOUT (SD). Join SEL to GND on the microphone board itself |
+
+**To put it together:**
+
+1. Solder the small parts (Q1, R1, C1 to C3), or have the board maker do it, and then the two plugs. The small parts under the LoRa board have to go on before it.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, plus to plus. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two rows of 7 pins for the LoRa board, and plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. With no battery and no USB, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in.
+6. Cut all pins under the board to 2 mm or less. Put the two wall screws at the ends of the case in first, because their heads lie under the board. Then fix the board on its three posts with **M2 × 5 mm screws**. Longer ones can come through the case.
+
+**D0 needs no cut here.** The board does not join it to the LoRa board. Never plug the LoRa board straight onto the XIAO when you use this board.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -128,6 +164,8 @@ A green light on the XIAO blinks once when it starts. Five red blinks mean that 
 
 ## Putting it together
 
+These steps are for hand wiring. With the [circuit board](#circuit-board), steps 1 to 3 and 6 to 8 stay the same, and its own steps take the place of 4 and 5.
+
 First [cut pin D0](#cut-pin-d0-before-you-join-the-two-boards), load the firmware and try everything on the table.
 
 ![Inside of the case: the microphone board at its height under the lid, and the radio beside it](docs/images/inside.png)
@@ -136,7 +174,7 @@ First [cut pin D0](#cut-pin-d0-before-you-join-the-two-boards), load the firmwar
 2. Punch a 5 mm hole into a piece of foam tape, and stick it around the board's small hole, clear of the solder joints. Stick the board into the recess of the lid. Look through the lid's hole: the board's hole should be in the middle. Never poke anything into it. The tape has to seal all round, so that sound comes only from outside.
 3. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 4. Solder everything as in the wiring diagram, and insulate every joint.
-5. Stick in the radio, with the antenna flat along the outer wall. Screw on the lid without pinching a wire.
+5. Screw the case to the wall first, with [all four screws](#where-to-put-it), because the two at the ends sit beside the radio. Then stick in the radio, with the antenna flat along the outer wall. Screw on the lid without pinching a wire.
 6. Wire the pack, and finish all other soldering before the cell goes in: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself. No screw or wire end may touch the cell.
 7. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 8. Put the pack's two tabs into the slots, and press the other end down until it clicks.
@@ -144,9 +182,9 @@ First [cut pin D0](#cut-pin-d0-before-you-join-the-two-boards), load the firmwar
 ## Where to put it
 
 - On a wall in the room that you care about, away from fans, the AC's air stream, speakers and doors. Moving air sounds like noise to a microphone.
-- Not on a ceiling, and not where somebody may pull at it: the battery pack has only one latch. In a computer simulation at 40 °C, the case's latch slot, the pack's cover and its tabs held a pull of 20 N (about 2 kg) with a factor of 2.4 or more. That is an estimate, and a poor print can break earlier.
+- Not on a ceiling, and not where somebody may pull at it: the battery pack has only one latch. In a computer simulation at 40 °C, the case's latch slot, the pack's cover and its tabs held a pull of 20 N (about 2 kg) with a factor of 2.3 or more. The case on its four wall screws held the same pull at the lid with a factor of 8. That is an estimate, and a poor print can break earlier.
 - Not on a machine or a shelf that shakes.
-- Fix it with two screws behind the battery pack, with heads under 5 mm high, or with strong mounting tape. Keep the small hole free of paint, stickers and dust.
+- Fix it with **four screws**: two of 4 mm with pan heads under 5 mm high behind the battery pack, and two of 3.5 mm, countersunk, at the ends of the space for the electronics. With the two behind the pack alone, a pull at the lid can crack the case. Keep the small hole free of paint, stickers and dust.
 - A hard wall reflects sound, so it can read a few dB more there than in the middle of the room.
 
 ## Check it
@@ -197,7 +235,7 @@ You need a LoRaWAN gateway in range and a network server, such as The Things Sta
 
 ## Battery
 
-**Expected life: six to seven months on one charge.** This is a calculation and not a measurement. It takes 7 to 8 mAh a day from about 1500 usable mAh. Half of that is for listening, where we assume 4 mA for 1.2 seconds twice a minute. A weak radio link and a hot room shorten the life. **It needs the [cut at pin D0](#cut-pin-d0-before-you-join-the-two-boards).** Without it, a wire held low there would take another 8 mAh a day and halve the life. This program rests that pin high to avoid the loss even then, but nobody has measured that. With `LISTEN_EVERY_MS` at 60000 in [`config.h`](firmware/noise_monitor/config.h) it would be eight to nine months, but it then misses more.
+**Expected life: six to seven months on one charge.** This is a calculation and not a measurement. It takes 7 to 8 mAh a day from about 1500 usable mAh. Half of that is for listening, where we assume 4 mA for 1.2 seconds twice a minute. A weak radio link and a hot room shorten the life. **It needs the [cut at pin D0](#cut-pin-d0-before-you-join-the-two-boards).** Without it, a wire held low there would take another 8 mAh a day and halve the life. The [circuit board](#circuit-board) needs no cut. This program rests that pin high to avoid the loss even then, but nobody has measured that. With `LISTEN_EVERY_MS` at 60000 in [`config.h`](firmware/noise_monitor/config.h) it would be eight to nine months, but it then misses more.
 
 There is no solar panel, because rooms are too dark for one. To charge:
 
@@ -233,7 +271,7 @@ What is **untested**: everything on real hardware. That is reading the microphon
 What to **improve**:
 
 - A microphone that can listen while it sleeps, such as TDK's T5848, which its maker lists as in production. It takes about 0.02 mA while it waits for a loud sound, and then wakes the processor. So fewer loud moments are missed, and the battery lasts longer. It speaks I2S too, but needs 1.8 V, its levels are set 11 dB lower, and only the maker's costly test board carries it today. That suits a circuit board of your own.
-- One circuit board, with a dust and water membrane over the sound hole and a moulded rubber seal in place of foam tape.
+- One circuit board with its own certified radio module and the microphone on it, with a dust and water membrane over the sound hole and a moulded rubber seal in place of foam tape.
 - Calibration of each unit with an acoustic calibrator, with the result kept in the unit, and a measured correction for its case.
 - Levels for day, evening and night, and the share of time above a limit. Those need a clock.
 - A light that shows when it listens, and a switch that cuts the microphone's power.
@@ -259,7 +297,7 @@ What to **improve**:
 |---|---|
 | [`firmware/noise_monitor`](firmware/noise_monitor) | The program. `noise_monitor.ino`, `loudness.h` and `microphone.h` are about noise. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
