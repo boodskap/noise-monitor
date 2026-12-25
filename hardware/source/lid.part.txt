@@ -1,0 +1,35 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA"
+  param port = 2.5 mm in 1.5..4 mm "Sound hole"
+  // Thin around the hole: a long narrow hole would whistle and change what the microphone hears
+  param skin = 1.2 mm in 0.8..2 mm "Lid thickness at the sound hole"
+  let room = case.room
+  let width = room + 2.6 mm
+  let at_x = -16 mm
+  let at_y = 41.2 mm + room / 2
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // rough: boards differ in size, so the recess leaves room for one of up to 24 x 18 mm
+  sketch recess_plan on xy(21.6 mm) { recess = rect(26 mm, 20 mm, corner: 2 mm, center: [at_x, at_y]) }
+  recess = cut(recess_plan, depth: 2 mm - skin, from: skin - 2 mm)
+  // Sound hole over the microphone, with a flare that also shows where not to put a sticker
+  sound_hole = hole(plate.top, at: [at_x, at_y], d: port, countersink_d: port + 1.6 mm)
+  // Ring on the face around it
+  sketch ring_plan on xy(23.6 mm) { ring = circle(d: 14 mm, center: [at_x, at_y]) - circle(d: 12.8 mm, center: [at_x, at_y]) }
+  ring = cut(ring_plan, depth: 0.4 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // The microphone board's own hole goes here, facing out
+  frame microphone_seat = place(origin: [at_x, at_y, 23.6 mm - skin], z: [0, 0, 1])
+  // Prints with its outer face down, so nothing needs supports
+  frame print_bed = place(plate.top, at: [0, 50 mm])
+}

@@ -1,0 +1,19 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {"case": "white", "lid": "white", "pack": "blue", "cover": "teal", "cell": "lipo", "charger": "board", "radio": "xiao_radio", "microphone": "pcb", "foam": "cream"},
+ "exploded": {
+  "rows": ["lid", "foam", "microphone", "pack", ["cell", "charger"], "cover", "radio", "case"],
+  "labels": {
+   "lid": ["Lid with sound hole", "printed"],
+   "foam": ["Foam tape", "seals around the hole"],
+   "microphone": ["Microphone board", "ICS-43434, I2S"],
+   "radio": ["XIAO nRF52840 + LoRa", "Wio-SX1262, 865 MHz"],
+   "pack": ["Battery pack shell", "printed, with latch"],
+   "cell": ["LiPo battery", "103450, 1800 mAh, protected"],
+   "charger": ["Charger board", "TP4056, USB-C"],
+   "cover": ["Pack cover", "printed"],
+   "case": ["Case", "printed, stays on the wall"]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Foam tape" {
+  bought
+  designation "Double-sided foam tape, 1 mm thick, with a 5 mm hole"
+  material "Foam" (density: 60 kg/m3)
+  color "#d8d2c4"
+  // Leaves the board's row of pins free
+  sketch plan on xy(-1 mm) { outline = rect(16 mm, 8.4 mm, center: [0, 1.2 mm]) - circle(d: 5 mm) }
+  tape = extrude(plan, 1 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

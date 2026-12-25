@@ -1,0 +1,81 @@
+{
+ "model": "model_on_wall.json",
+ "out": "../../docs/images",
+ "looks": {
+  "case": "white",
+  "lid": "white",
+  "pack": "blue",
+  "cover": "teal",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "microphone": "pcb",
+  "foam": "cream"
+ },
+ "cutaway": {
+  "cut": [
+   "lid",
+   "pack"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": -15,
+   "remove": "+"
+  },
+  "view": [
+   0.5,
+   -1,
+   0.42
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     124,
+     10,
+     108
+    ],
+    "at": [
+     0,
+     5.1,
+     36
+    ],
+    "look": "wall"
+   }
+  ],
+  "labels": {
+   "lid": [
+    "Lid, cut open",
+    "with one small sound hole",
+    "l"
+   ],
+   "microphone": [
+    "Microphone board",
+    "sealed behind the hole"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the loudness"
+   ],
+   "pack": [
+    "Battery pack, cut open",
+    "snaps out to charge",
+    "l"
+   ],
+   "cell": [
+    "LiPo battery",
+    "1800 mAh",
+    "r"
+   ],
+   "case": [
+    "Case",
+    "stays on the wall"
+   ],
+   "wall": [
+    "Wall",
+    "indoors, away from fans",
+    "l"
+   ]
+  }
+ }
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Microphone board" {
+  bought
+  designation "ICS-43434 I2S microphone board"
+  mass 1.5 g
+  color "#2f6f4f"
+  // Adafruit's board 6049 by its published board file. rough: other makers' boards differ
+  param x = 16.5 mm in 10..24 mm "Length"
+  param y = 12.7 mm in 8..18 mm "Width"
+  // The microphone's hole is at [0, 0] and faces +z. The parts are on the other side
+  sketch plan on xy(-2.6 mm) { outline = rect(x, y, corner: 2.5 mm, center: [0, -0.8 mm]) - circle(d: 1 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch chip_plan on xy(-3.6 mm) { chip = rect(3.5 mm, 2.7 mm) }
+  chip = extrude(chip_plan, 1 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
