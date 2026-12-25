@@ -1,4 +1,5 @@
-// Listens to an ICS-43434 microphone board for a little over a second and says how loud it was.
+// Listens to a ZTS6672 or ICS-43434 microphone board for a little over a second and says how loud
+// it was. Both speak the same way and have the same sensitivity.
 //
 // The microphone speaks I2S with 64 clocks for each moment in time, which the nRF52840's own I2S
 // unit can't make. Its SPI unit can: the clock is SCK, the numbers come in on MISO, and MOSI sends
@@ -47,7 +48,7 @@ class Microphone {
 
  private:
   static constexpr size_t FRAMES = 976;
-  // The microphone starts to answer after 32768 clocks, or 20 ms. This gives it 60 ms.
+  // The ICS-43434 starts to answer after 20 ms, the ZTS6672 after 50 ms at most. This gives them 60 ms.
   static constexpr uint32_t WAKE_FRAMES = 1875;
   static constexpr uint8_t PPI_CHANNEL = 8;
 

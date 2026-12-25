@@ -7,7 +7,7 @@
   "labels": {
    "lid": ["Lid with sound hole", "printed"],
    "foam": ["Foam tape", "seals around the hole"],
-   "microphone": ["Microphone board", "ICS-43434, I2S"],
+   "microphone": ["Microphone board", "ZTS6672 or ICS-43434"],
    "radio": ["XIAO nRF52840 + LoRa", "Wio-SX1262, 865 MHz"],
    "pack": ["Battery pack shell", "printed, with latch"],
    "cell": ["LiPo battery", "103450, 1800 mAh, protected"],

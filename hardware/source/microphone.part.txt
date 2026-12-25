@@ -1,7 +1,7 @@
 partdown 3
 part "Microphone board" {
   bought
-  designation "ICS-43434 I2S microphone board"
+  designation "I2S microphone board, ZTS6672 or ICS-43434"
   mass 1.5 g
   color "#2f6f4f"
   // Adafruit's board 6049 by its published board file. rough: other makers' boards differ

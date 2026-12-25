@@ -56,7 +56,7 @@ About **₹2,800** before delivery. Prices were listed by Indian shops in Decemb
 | Part | About ₹ |
 |---|---|
 | Seeed XIAO nRF52840 with Wio-SX1262 radio and antenna, sold as a kit ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1,519 |
-| ICS-43434 I2S microphone board ([PCB Cupid](https://shop.pcbcupid.com/product/gs001)). Adafruit's board 6049 ([Robu](https://robu.in/product/adafruit-i2s-mems-microphone-breakout-ics43434/)) costs about ₹1,180 | 499 |
+| I2S microphone board with a ZTS6672 ([QuaintByte, pack of three](https://www.amazon.com/dp/B0HCPV36M8)), or with an ICS-43434 ([PCB Cupid](https://shop.pcbcupid.com/product/gs001)). The price is for the second | 499 |
 | LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
@@ -64,9 +64,14 @@ About **₹2,800** before delivery. Prices were listed by Indian shops in Decemb
 | About 65 g of PETG or ASA filament | 75 (est.) |
 | Wire, heat-shrink tube, mounting tape, 1 mm double-sided foam tape, epoxy | 150 (est.) |
 
-**Why this microphone.** The ICS-43434 falls asleep by itself at about 0.012 mA when its clock stops, and its maker sets the sensitivity to within 1 dB. The cheap and common **INMP441** board (about ₹200) fits the same wires, but it takes about 0.8 mA while it waits, which would empty the battery in about two months, and its sensitivity may be 3 dB off. It is fine for a first try on the table.
+**Which microphone.** Two boards fit the same wires and the same program. Both fall asleep by themselves when their clock stops, and the makers of both set the sensitivity to within 1 dB.
 
-The ICS-43434 has been discontinued by its maker, and shops are selling what is left. Buy spares, or see [To make this a product](#to-make-this-a-product).
+| Microphone | Asleep | Supply |
+|---|---|---|
+| **ZTS6672** by ZillTek, the one to design with | up to 0.03 mA | Distributors list it as a current part, and we found no notice that it is ending. Ask ZillTek to confirm that before you order in numbers. We found one shop that sells it on a board, abroad, and none in India |
+| **ICS-43434** by TDK, a stand-in for a first unit | about 0.012 mA | Discontinued by its maker, but Indian shops still have boards |
+
+Neither has been tried on real hardware yet. Other common boards do not suit: the **INMP441** takes about 0.8 mA while it waits, which would empty the battery in about two months, and the SPH0645, MP34DT05 and MP34DT06 are out of production too.
 
 ## Printing
 
@@ -183,7 +188,7 @@ You need a LoRaWAN gateway in range and a network server, such as The Things Sta
 
 ## Battery
 
-**Expected life: about seven months on one charge.** This is a calculation and not a measurement. It takes about 7 mAh a day from about 1500 usable mAh. Half of that is for listening, where we assume 4 mA for 1.2 seconds twice a minute. A weak radio link and a hot room shorten the life. With `LISTEN_EVERY_MS` at 60000 in [`config.h`](firmware/noise_monitor/config.h) it would be about nine months, but it then misses more.
+**Expected life: six to seven months on one charge.** This is a calculation and not a measurement. It takes 7 to 8 mAh a day from about 1500 usable mAh. Half of that is for listening, where we assume 4 mA for 1.2 seconds twice a minute. A weak radio link and a hot room shorten the life. With `LISTEN_EVERY_MS` at 60000 in [`config.h`](firmware/noise_monitor/config.h) it would be eight to nine months, but it then misses more.
 
 There is no solar panel, because rooms are too dark for one. To charge:
 
@@ -218,7 +223,7 @@ What is **untested**: everything on real hardware. That is reading the microphon
 
 What to **improve**:
 
-- A microphone that is still made and that can listen while it sleeps, such as TDK's T5838, which wakes the processor when it gets loud. Then no loud moment is missed, and the battery lasts longer. It has another interface (PDM), which the nRF52840 supports directly.
+- A microphone that can listen while it sleeps, such as TDK's T5848, which its maker lists as in production. It takes about 0.02 mA while it waits for a loud sound, and then wakes the processor. So fewer loud moments are missed, and the battery lasts longer. It speaks I2S too, but needs 1.8 V, its levels are set 11 dB lower, and only the maker's costly test board carries it today. That suits a circuit board of your own.
 - One circuit board, with a dust and water membrane over the sound hole and a moulded rubber seal in place of foam tape.
 - Calibration of each unit with an acoustic calibrator, with the result kept in the unit, and a measured correction for its case.
 - Levels for day, evening and night, and the share of time above a limit. Those need a clock.

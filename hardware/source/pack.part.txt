@@ -16,7 +16,8 @@ part "Battery pack shell" {
   sketch plan on xy(9.6 mm) { outline = rect(78 mm, 38.4 mm, center: [0, 19.6 mm], corner: 3 mm) }
   body = extrude(plan, top - 9.6 mm)
   soft = chamfer(edges(body.top, body.sides), 0.6 mm)
-  sketch inside_plan on xy(9.6 mm) { inside = rect(74.6 mm, 34.8 mm, center: [0.1 mm, 19.6 mm], corner: 1.4 mm) }
+  // Inner corners nearly square, so that the charger board's square corners have room
+  sketch inside_plan on xy(9.6 mm) { inside = rect(74.6 mm, 34.8 mm, center: [0.1 mm, 19.6 mm], corner: 0.6 mm) }
   inside = cut(inside_plan, depth: top - face - 9.6 mm, from: face - top + 9.6 mm)
 
   // Wall between the charger board and the battery, with a gap for the wires

@@ -1,4 +1,4 @@
-// Noise monitor: Seeed XIAO nRF52840 + Wio-SX1262 + an ICS-43434 microphone board. Every half minute
+// Noise monitor: Seeed XIAO nRF52840 + Wio-SX1262 + a ZTS6672 or ICS-43434 microphone board. Every half minute
 // it listens for one second and works out how loud it is. It reports the average and the loudest
 // moment, and warns when it has been loud for long. Sound is never kept or sent, only loudness.
 // Sleeping, radio, LoRaWAN and settings are in sensor_node.h, which every sensor product shares.
