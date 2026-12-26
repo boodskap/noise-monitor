@@ -130,6 +130,8 @@ The board replaces the wiring above, and the hand wiring stays the other way to 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/noise_monitor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 The pictures of the radio boards are simplified. Not confirmed from a maker's drawing: the height of the LoRa board's sockets (8.5 mm assumed), the thickness of both radio boards (1.2 mm assumed) and the length of their pins. Measure a kit before you order.
 
 **Files** in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, [the files for the board maker](hardware/pcb/fabrication/noise_monitor_gerbers.zip), [parts list](hardware/pcb/fabrication/noise_monitor_parts_list.csv), [placement](hardware/pcb/fabrication/noise_monitor_placement.csv), [schematic](hardware/pcb/fabrication/noise_monitor_schematic.pdf) and [assembly drawing](hardware/pcb/fabrication/noise_monitor_assembly_drawing.pdf).
