@@ -12,8 +12,10 @@ The case is 83 × 75 × 24 mm, plus 1.4 mm where the latch holds on.
 
 ![The board with the radio boards on it](docs/images/pcb_assembled.png)
 
-> [!IMPORTANT]
-> This is a proof of concept that a company can take and make fit for industry. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Its levels are a guide. They are not a calibrated measurement, and not evidence for a complaint, a court or safety at work. Have someone qualified check the design and the wiring before you use it. See [To make this a product](#to-make-this-a-product).
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+>
+> Its levels are a guide. They are not a calibrated measurement, and not evidence for a complaint, a court or safety at work.
 
 ## What it does
 
