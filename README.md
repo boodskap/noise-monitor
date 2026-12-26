@@ -8,6 +8,10 @@ A small battery sensor that you can print and build yourself. It tells you how l
 
 The case is 83 × 75 × 24 mm, plus 1.4 mm where the latch holds on.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept that a company can take and make fit for industry. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Its levels are a guide. They are not a calibrated measurement, and not evidence for a complaint, a court or safety at work. Have someone qualified check the design and the wiring before you use it. See [To make this a product](#to-make-this-a-product).
 
@@ -119,9 +123,7 @@ The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#noise-monitor).
 
 The board replaces the wiring above, and the hand wiring stays the other way to build it. The radio boards are the same bought ones, and the program does not change. The microphone board stays in the lid, behind the sound hole, and gets a plug.
 
